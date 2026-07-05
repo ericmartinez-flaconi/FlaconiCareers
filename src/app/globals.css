@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --flaconi-pink: 227 0 90;
+  --flaconi-dark: 26 26 26;
+
+  /* Typography scale */
+  --text-hero: 3.5rem;
+  --text-h1: 2rem;
+  --text-h2: 1.6rem;
+  --text-h3: 1rem;
+  --text-section-label: 1.5rem;
+  --text-tagline: 1.1rem;
+  --text-subtitle: 0.9rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-label: 0.82rem;
+  --text-caption: 0.75rem;
+  --text-nav: 0.875rem;
+
+  /* Font weights */
+  --fw-black: 900;
+  --fw-bold: 700;
+  --fw-regular: 400;
+
+  /* Line heights */
+  --lh-tight: 1.2;
+  --lh-normal: 1.5;
+  --lh-relaxed: 1.7;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  @apply text-flaconi-dark bg-white font-inter antialiased;
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center bg-flaconi-pink text-white px-8 py-3 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-flaconi-pinkHover transition-all duration-300;
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center justify-center border-2 border-flaconi-dark text-flaconi-dark px-8 py-3 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-flaconi-dark hover:text-white transition-all duration-300;
+  }
+
+  .nav-link {
+    @apply text-[13px] font-bold uppercase tracking-widest text-flaconi-dark hover:text-flaconi-pink transition-colors;
+  }
+
+  .heading-hero {
+    @apply text-5xl md:text-[80px] font-black leading-[0.9] tracking-tighter text-flaconi-dark uppercase;
+  }
+
+  .container-flaconi {
+    @apply max-w-[1440px] mx-auto px-6 md:px-12;
+  }
+}

@@ -1,0 +1,401 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,700&display=swap" />
+<style>
+  .life-wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+  /* Hero */
+  .life-hero { width: 100%; max-width: 1000px; margin: 0 auto 48px; border-radius: 8px; overflow: hidden; }
+  .life-hero img { width: 100%; display: block; object-fit: cover; object-position: center top; }
+
+  /* Intro */
+  .life-intro { margin-bottom: 64px; }
+  .life-intro h1 { font-size: var(--text-h1); font-weight: var(--fw-black); margin: 0 0 12px; text-align: center; }
+  .life-intro .tagline { display: inline; font-family: 'Inter', sans-serif; font-style: normal; font-size: var(--text-tagline); font-weight: var(--fw-bold); color: #1a1a1a; margin: 0 0 20px; text-align: center; background: linear-gradient(to bottom, transparent 50%, #ddccf4 50%); background-repeat: no-repeat; line-height: 1.6; }
+  .life-intro p { font-size: var(--text-body); color: #444; line-height: var(--lh-relaxed); margin: 0 0 12px; }
+
+  /* Section headings */
+  .life-section-title { text-align: center; font-size: var(--text-section-label); font-weight: var(--fw-black); margin: 0 0 32px; color: #1a1a1a; }
+
+  /* Benefits flip cards */
+  .life-benefits { margin-bottom: 72px; }
+  .benefits-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  .eb-flipbox-container { perspective: 1000px; }
+  .eb-flipper {
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+  }
+  .eb-flipbox-front, .eb-flipbox-back {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 6px;
+  }
+  .eb-flipbox-front {
+    background: rgb(250,248,244);
+    padding: 20px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-height: 140px;
+    justify-content: center;
+  }
+  .eb-flipbox-front img { width: 48px; height: 48px; object-fit: contain; }
+  .eb-flipbox-front-title { font-size: var(--text-label); font-weight: var(--fw-bold); color: #333; line-height: var(--lh-normal); margin: 0; }
+  .eb-flipbox-back {
+    position: absolute;
+    inset: 0;
+    background: #ddccf4;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: rotateY(180deg);
+    min-height: 140px;
+  }
+  .eb-flipbox-back-content { font-size: var(--text-label); color: #1a1a1a; line-height: var(--lh-normal); margin: 0; text-align: center; }
+  .eb-hover-mode:hover .eb-flipper { transform: rotateY(-180deg); }
+
+  /* Work models */
+  .life-work-models { margin-bottom: 72px; }
+  .life-work-models > p { font-size: var(--text-body); color: #555; text-align: center; margin: -20px 0 28px; }
+  .work-models-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .work-model { background: rgb(250,248,244); border-radius: 6px; padding: 24px 20px; }
+  .work-model h3 { font-size: 0.95rem; font-weight: var(--fw-black); margin: 0 0 8px; }
+  .work-model p { font-size: var(--text-body); color: #555; line-height: 1.6; margin: 0; }
+  .work-model .highlight { font-weight: 700; color: #1a1a1a; }
+
+  /* Values */
+  .life-values { margin-bottom: 72px; }
+  .values-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .values-list h3 { font-size: 0.95rem; font-weight: var(--fw-black); margin: 0 0 6px; }
+  .values-list p { font-size: var(--text-body); color: #555; line-height: var(--lh-normal); margin: 0 0 4px; }
+  .values-list .value-block { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #e0e0e0; }
+  .values-list .value-block:last-child { border-bottom: none; }
+  .values-list .value-label { font-size: var(--text-caption); color: #aaa; margin-top: 12px; }
+  .values-img img { width: 100%; border-radius: 6px; display: block; }
+
+  /* Code of Ethics */
+  .life-ethics { margin-bottom: 72px; }
+  .ethics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .ethics-item { text-align: left; }
+  .ethics-item .icon { font-size: var(--text-h2); margin-bottom: 10px; display: block; }
+  .ethics-item h3 { font-size: 0.95rem; font-weight: var(--fw-black); margin: 0 0 8px; }
+  .ethics-item p { font-size: var(--text-body); color: #555; line-height: 1.6; margin: 0; }
+
+  /* Responsibility */
+  .life-responsibility { margin-bottom: 72px; }
+  .life-responsibility > p { font-size: var(--text-body); color: #444; line-height: var(--lh-relaxed); margin: -20px 0 32px; }
+  .resp-section { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-bottom: 40px; }
+  .resp-section.reverse { direction: rtl; }
+  .resp-section.reverse > * { direction: ltr; }
+  .resp-text h3 { font-size: var(--text-h3); font-weight: var(--fw-black); margin: 0 0 4px; }
+  .resp-text .sub { font-size: var(--text-body); font-weight: var(--fw-bold); color: #555; margin: 0 0 12px; }
+  .resp-text p { font-size: var(--text-body); color: #444; line-height: var(--lh-relaxed); margin: 0 0 10px; }
+  .resp-img img { width: 100%; border-radius: 6px; display: block; max-height: 260px; object-fit: cover; }
+  .resp-img-placeholder { width: 100%; height: 220px; background: #e8e8e8; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: var(--text-nav); }
+
+  @media (max-width: 640px) {
+    .benefits-grid { grid-template-columns: repeat(2, 1fr); }
+    .work-models-grid, .ethics-grid, .values-grid, .resp-section { grid-template-columns: 1fr; }
+    .resp-section.reverse { direction: ltr; }
+  }
+</style>
+
+<!-- Hero -->
+<div class="life-hero">
+  <img src="/assets/images/Hero-life-at-flaconi.jpg" alt="Life at flaconi" onerror="this.style.background='#e8d5f0';this.style.minHeight='300px';" />
+</div>
+
+<!-- Intro -->
+<div class="life-wrap">
+  <div class="life-intro">
+    <h1>Life at flaconi</h1>
+    <p style="text-align:center;margin:0 0 20px;"><span class="tagline">We Deliver Moments of Beauty That Spark Joy</span></p>
+    <p>This vision drives us. It's not only about the individual moments and the feelings they evoke – though those are central – but also about the <em>us</em> behind it.</p>
+    <p><strong>#WeCommerce</strong> is what we do. For us, this means bringing customers, colleagues, and partners together in harmony. This core idea shapes our decisions, our actions, and our company culture.</p>
+    <p>With around 800 employees from more than 80 nationalities, flaconi has built a diverse and collaborative culture shaped by our Code of Ethics and company values. Together, these foundations continuously strengthen the spirit of <strong>#WeCommerce</strong>, creating a framework that empowers our people, guides our initiatives, and makes flaconi an exceptional place to grow and belong.</p>
+  </div>
+
+  <!-- Benefits -->
+  <div class="life-benefits">
+    <h2 class="life-section-title">Our Benefits</h2>
+    <div class="benefits-grid">
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/230131-BVG.png" alt=""><h3 class="eb-flipbox-front-title">Public Transport Ticket</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Travelling in Berlin or Halle? We cover part of your public transport ticket so you get to work stress-free and can explore the city with ease.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/230131-sport.png" alt=""><h3 class="eb-flipbox-front-title">Urban Sports Club And Other Fitness Offers</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">With our subsidy for Urban Sports Club and our own fitness studio at HQ, you'll find the perfect balance through sport, yoga, and more.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/calendar-plane.png" alt=""><h3 class="eb-flipbox-front-title">Extensive Vacation Policy: 29+ Days</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">In addition to 29 days of regular holiday, you benefit from additional free days for your work-life balance.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/network-user.png" alt=""><h3 class="eb-flipbox-front-title">Working From Abroad</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Use our option for 30 days of mobile working abroad per year — to visit family or simply get creative from somewhere new.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/Gruppe-593.png" alt=""><h3 class="eb-flipbox-front-title">30% Discount On Flaconi</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Beauty fan? Perfect! Enjoy 30% off our entire range. Treat yourself and discover the latest trends!</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/230131-diog.png" alt=""><h3 class="eb-flipbox-front-title">Dog Friendly Office</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Your four-legged friend is warmly welcome! Enjoy daily doses of cuteness and cuddles.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/230131-academy-1.png" alt=""><h3 class="eb-flipbox-front-title">Flaconi Academy</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Our flaconi Academy supports your personal and professional development. Time to take your skills to the next level!</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/e-learning-laptop-1.png" alt=""><h3 class="eb-flipbox-front-title">L&amp;D Budget</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Benefit from a personal annual budget of €400 for training and learn exactly what moves you and your career forward.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/230131-agile-work.png" alt=""><h3 class="eb-flipbox-front-title">Agile Working</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Rigid plans? Not our thing. We work in cross-functional teams, respond quickly to change and continuously evolve.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/230131-baby.png" alt=""><h3 class="eb-flipbox-front-title">Childcare Support</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Balancing family and work isn't easy — we help! Through our partner, we support you in finding the right childcare.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/230131-pension.png" alt=""><h3 class="eb-flipbox-front-title">Company Pension Plan</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Think ahead for tomorrow! We contribute 20% to your company pension plan for a secure future.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/230131-vacation.png" alt=""><h3 class="eb-flipbox-front-title">Sabbatical</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Want to recharge or explore the world? You can take an extended break with us — and we look forward to welcoming you back!</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/Gruppe-664.png" alt=""><h3 class="eb-flipbox-front-title">Mental Health Support</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Your wellbeing comes first. Through our partner platform you get confidential and professional support — whatever life brings.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/230131-event.png" alt=""><h3 class="eb-flipbox-front-title">Teamevents</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">We work hard and celebrate our successes even harder! Whether it's a summer party or team lunch, we love having fun and connecting together.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><img src="/assets/images/icons/office-work-wireless.png" alt=""><h3 class="eb-flipbox-front-title">Hybrid Working Model</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">Flexible hybrid working from home or in our beautiful office, where fruit, snacks and drinks are provided.</p></div></div></div>
+
+      <div class="eb-flipbox-container eb-hover-mode"><div class="eb-flipper flip-left"><div class="eb-flipbox-front"><h3 class="eb-flipbox-front-title">…and so many more!</h3></div><div class="eb-flipbox-back"><p class="eb-flipbox-back-content">With over 43 benefits there's much more to discover — from great extras to development opportunities. Find out more during the recruiting process!</p></div></div></div>
+
+    </div>
+  </div>
+
+  <!-- The way we work -->
+  <div class="life-work-models">
+    <h2 class="life-section-title">The way we work</h2>
+    <p>To empower our employees to achieve optimal work-life balance, we developed three flexible working models.</p>
+    <div class="work-models-grid">
+      <div class="work-model">
+        <img src="/assets/images/icons/Traveller-2.png" alt="Traveller" style="width:64px;height:64px;object-fit:contain;margin-bottom:12px;display:block;">
+        <h3>#Traveller</h3>
+        <p>Our hybrid model combines the freedom of remote work with the benefits of office presence. flaconi employees who choose this model work primarily remote but come into the office for <span class="highlight">eight days per month</span>. How you distribute these days is entirely up to you, offering the flexibility to ensure that work fits your life, not the other way around.</p>
+      </div>
+      <div class="work-model">
+        <img src="/assets/images/icons/Settler-1.png" alt="Settler" style="width:64px;height:64px;object-fit:contain;margin-bottom:12px;display:block;">
+        <h3>#Settler</h3>
+        <p>This model is perfect for those who prefer the office as their primary workspace and value direct, in-person interaction. You will work <span class="highlight">on site four days a week</span>, with the flexibility to work <span class="highlight">remotely one day a week</span>. This way you get the full office experience while maintaining the freedom to shape your schedule.</p>
+      </div>
+      <div class="work-model">
+        <img src="/assets/images/icons/Astronaut-1.png" alt="Astronaut" style="width:64px;height:64px;object-fit:contain;margin-bottom:12px;display:block;">
+        <h3>#Astronaut</h3>
+        <p>Our remote model is perfect for those who are <span class="highlight">outside of Berlin</span> and prefer to work entirely from home. As we foster an "in-Person First" culture, this model is available for selected individual contribution roles. The only requirement is that your place of residence and work must be located within Germany.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- flaconi Values Carousel -->
+  <div class="life-values">
+    <h2 class="life-section-title">flaconi Values</h2>
+    <div class="values-carousel" id="valuesCarousel">
+      <button class="carousel-arrow carousel-arrow-prev" onclick="carouselShift('valuesCarousel', -1)">&#8249;</button>
+      <button class="carousel-arrow carousel-arrow-next" onclick="carouselShift('valuesCarousel', 1)">&#8250;</button>
+      <div class="values-carousel-track" id="valuesTrack">
+
+        <div class="values-slide">
+          <div class="values-slide-inner">
+            <div class="values-slide-left">
+              <img class="values-logo" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/customer-centric.png" alt="#customercentric">
+              <h3><strong>#customercentric</strong></h3>
+              <p><strong>Listen</strong><br>We actively seek customer feedback.</p>
+              <p><strong>Learn</strong><br>We analyze the customer journey to improve their experience.</p>
+              <p><strong>Act</strong><br>We deliver customer value everywhere for everyone.</p>
+              <p class="value-label"><strong>flaconi Values 1/5</strong></p>
+            </div>
+            <div class="values-slide-img"><img src="/assets/images/CustomerCentric-1.png" alt=""></div>
+          </div>
+        </div>
+
+        <div class="values-slide">
+          <div class="values-slide-inner">
+            <div class="values-slide-left">
+              <img class="values-logo" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/trust-in-people.png" alt="#trustinpeople">
+              <h3><strong>#trustinpeople</strong></h3>
+              <p><strong>Empower</strong><br>We enable everyone and want them to take ownership.</p>
+              <p><strong>Include</strong><br>We foster different perspectives and honest feedback.</p>
+              <p><strong>Win-as-a-Team</strong><br>We recognize and celebrate everyone's accomplishments.</p>
+              <p class="value-label"><strong>flaconi Values 2/5</strong></p>
+            </div>
+            <div class="values-slide-img"><img src="/assets/images/TrustInPeople-1.png" alt=""></div>
+          </div>
+        </div>
+
+        <div class="values-slide">
+          <div class="values-slide-inner">
+            <div class="values-slide-left">
+              <img class="values-logo" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/living-data.png" alt="#livingdata">
+              <h3><strong>#livingdata</strong></h3>
+              <p><strong>Qualify</strong><br>We leverage technology to gain relevant business insights.</p>
+              <p><strong>Validate</strong><br>We evaluate our hypothesis to solve things that matter.</p>
+              <p><strong>Share</strong><br>We provide data for everyone to take performance-measured action.</p>
+              <p class="value-label"><strong>flaconi Values 3/5</strong></p>
+            </div>
+            <div class="values-slide-img"><img src="/assets/images/LivingData-1.png" alt=""></div>
+          </div>
+        </div>
+
+        <div class="values-slide">
+          <div class="values-slide-inner">
+            <div class="values-slide-left">
+              <img class="values-logo" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/build-fast-2-last.png" alt="#buildfast2last">
+              <h3><strong>#buildfast2last</strong></h3>
+              <p><strong>Growth</strong><br>We act as entrepreneurs, seizing opportunities.</p>
+              <p><strong>Agility</strong><br>We take action quickly to win the race.</p>
+              <p><strong>Scalability</strong><br>We aim for simplicity, efficiency and sustainability.</p>
+              <p class="value-label"><strong>flaconi Values 4/5</strong></p>
+            </div>
+            <div class="values-slide-img"><img src="/assets/images/BuildFast2Last-1.png" alt=""></div>
+          </div>
+        </div>
+
+        <div class="values-slide">
+          <div class="values-slide-inner">
+            <div class="values-slide-left">
+              <img class="values-logo" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/embrace-change.png" alt="#embracechange">
+              <h3><strong>#embracechange</strong></h3>
+              <p><strong>Challenge</strong><br>We question the status quo and are open to change.</p>
+              <p><strong>Collaborate</strong><br>We share moments of creativity to build innovative solutions.</p>
+              <p><strong>Achieve</strong><br>We bravely take measurable risks to strive for success.</p>
+              <p class="value-label"><strong>flaconi Values 5/5</strong></p>
+            </div>
+            <div class="values-slide-img"><img src="/assets/images/EmbraceChange-1.png" alt=""></div>
+          </div>
+        </div>
+
+        <!-- duplicates for seamless loop -->
+        <div class="values-slide" aria-hidden="true"><div class="values-slide-inner"><div class="values-slide-left"><img class="values-logo" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/customer-centric.png" alt=""><h3><strong>#customercentric</strong></h3><p><strong>Listen</strong><br>We actively seek customer feedback.</p><p><strong>Learn</strong><br>We analyze the customer journey.</p><p><strong>Act</strong><br>We deliver customer value everywhere.</p></div><div class="values-slide-img"><img src="/assets/images/CustomerCentric-1.png" alt=""></div></div></div>
+        <div class="values-slide" aria-hidden="true"><div class="values-slide-inner"><div class="values-slide-left"><img class="values-logo" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/trust-in-people.png" alt=""><h3><strong>#trustinpeople</strong></h3><p><strong>Empower</strong><br>We enable everyone and want them to take ownership.</p><p><strong>Include</strong><br>We foster different perspectives.</p><p><strong>Win-as-a-Team</strong><br>We celebrate everyone's accomplishments.</p></div><div class="values-slide-img"><img src="/assets/images/TrustInPeople-1.png" alt=""></div></div></div>
+        <div class="values-slide" aria-hidden="true"><div class="values-slide-inner"><div class="values-slide-left"><img class="values-logo" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/living-data.png" alt=""><h3><strong>#livingdata</strong></h3><p><strong>Qualify</strong><br>We leverage technology for business insights.</p><p><strong>Validate</strong><br>We evaluate our hypothesis.</p><p><strong>Share</strong><br>We provide data for performance-measured action.</p></div><div class="values-slide-img"><img src="/assets/images/LivingData-1.png" alt=""></div></div></div>
+        <div class="values-slide" aria-hidden="true"><div class="values-slide-inner"><div class="values-slide-left"><img class="values-logo" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/build-fast-2-last.png" alt=""><h3><strong>#buildfast2last</strong></h3><p><strong>Growth</strong><br>We act as entrepreneurs.</p><p><strong>Agility</strong><br>We take action quickly.</p><p><strong>Scalability</strong><br>We aim for simplicity and efficiency.</p></div><div class="values-slide-img"><img src="/assets/images/BuildFast2Last-1.png" alt=""></div></div></div>
+        <div class="values-slide" aria-hidden="true"><div class="values-slide-inner"><div class="values-slide-left"><img class="values-logo" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/embrace-change.png" alt=""><h3><strong>#embracechange</strong></h3><p><strong>Challenge</strong><br>We question the status quo.</p><p><strong>Collaborate</strong><br>We build innovative solutions.</p><p><strong>Achieve</strong><br>We bravely take measurable risks.</p></div><div class="values-slide-img"><img src="/assets/images/EmbraceChange-1.png" alt=""></div></div></div>
+
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes values-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .values-carousel { position: relative; overflow: hidden; border-radius: 8px; margin-bottom: 72px; }
+    .values-carousel-track { display: flex; width: max-content; animation: values-scroll 30s linear infinite; }
+    .values-carousel:hover .values-carousel-track { animation-play-state: paused; }
+    .values-slide { width: 900px; flex-shrink: 0; padding-right: 24px; box-sizing: border-box; }
+    .values-slide-inner { display: grid; grid-template-columns: 2fr 3fr; height: 600px; background: #fff; border-radius: 8px; overflow: hidden; }
+    .values-slide-img { overflow: hidden; height: 600px; }
+    .values-slide-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .values-slide-left { padding: 28px 24px; display: flex; flex-direction: column; justify-content: flex-start; background: rgb(250,248,244); height: 600px; overflow-y: auto; }
+    .values-logo { width: 64px; height: 64px; object-fit: contain; margin-bottom: 16px; display: block; }
+    .values-slide-left h3 { font-size: var(--text-h2); margin: 0 0 16px; }
+    .values-slide-left p { font-size: var(--text-body); color: #444; line-height: var(--lh-relaxed); margin: 0 0 8px; }
+    .values-slide-left .value-label { font-size: var(--text-caption); color: #aaa; margin-top: 16px; }
+  </style>
+
+  <!-- Code of Ethics -->
+  <div class="life-ethics">
+    <h2 class="life-section-title">Code of Ethics</h2>
+    <div class="ethics-carousel" id="ethicsCarousel">
+      <button class="carousel-arrow carousel-arrow-prev" onclick="carouselShift('ethicsCarousel', -1)">&#8249;</button>
+      <button class="carousel-arrow carousel-arrow-next" onclick="carouselShift('ethicsCarousel', 1)">&#8250;</button>
+      <div class="ethics-track">
+        <div class="ethics-card"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-freiheit.png" alt=""><h3>#freedom</h3><p>We commit ourselves to the basic principles of free democratic order.</p></div>
+        <div class="ethics-card"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-beachtung.png" alt=""><h3>#compliance</h3><p>We comply with the law. With no exception. We understand it is our responsibility to be informed about legal boundaries.</p></div>
+        <div class="ethics-card"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-respekt.png" alt=""><h3>#respect</h3><p>We treat everybody with respect and dignity. We demand honesty and tolerance for different opinions and beliefs.</p></div>
+        <div class="ethics-card"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-gleichheit.png" alt=""><h3>#equality</h3><p>We believe all humans are created equal. We do not discriminate on the basis of gender, race, age, religion, origin, disability or sexual orientation. We believe diversity makes us stronger – personally and professionally.</p></div>
+        <div class="ethics-card"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-nachhaltigkeit.png" alt=""><h3>#sustainability</h3><p>We act responsibly and sustainably when using the resources of our planet.</p></div>
+        <div class="ethics-card"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-zusammenhalt.png" alt=""><h3>#cohesion</h3><p>We speak up for anybody that raises a breach of this code. We commit to listen to others that speak up. We protect all those that speak up.</p></div>
+        <div class="ethics-card"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-verpflichtung.png" alt=""><h3>#commitment</h3><p>We pledge to individually comply with and hold each other accountable to this standard.</p></div>
+        <!-- duplicates for seamless loop -->
+        <div class="ethics-card" aria-hidden="true"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-freiheit.png" alt=""><h3>#freedom</h3><p>We commit ourselves to the basic principles of free democratic order.</p></div>
+        <div class="ethics-card" aria-hidden="true"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-beachtung.png" alt=""><h3>#compliance</h3><p>We comply with the law. With no exception. We understand it is our responsibility to be informed about legal boundaries.</p></div>
+        <div class="ethics-card" aria-hidden="true"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-respekt.png" alt=""><h3>#respect</h3><p>We treat everybody with respect and dignity. We demand honesty and tolerance for different opinions and beliefs.</p></div>
+        <div class="ethics-card" aria-hidden="true"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-gleichheit.png" alt=""><h3>#equality</h3><p>We believe all humans are created equal. We do not discriminate on the basis of gender, race, age, religion, origin, disability or sexual orientation. We believe diversity makes us stronger – personally and professionally.</p></div>
+        <div class="ethics-card" aria-hidden="true"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-nachhaltigkeit.png" alt=""><h3>#sustainability</h3><p>We act responsibly and sustainably when using the resources of our planet.</p></div>
+        <div class="ethics-card" aria-hidden="true"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-zusammenhalt.png" alt=""><h3>#cohesion</h3><p>We speak up for anybody that raises a breach of this code. We commit to listen to others that speak up. We protect all those that speak up.</p></div>
+        <div class="ethics-card" aria-hidden="true"><img src="https://www.flaconi.de/karriere/wp-content/uploads/2024/03/ethic-verpflichtung.png" alt=""><h3>#commitment</h3><p>We pledge to individually comply with and hold each other accountable to this standard.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    @keyframes ethics-scroll {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ethics-carousel { position: relative; overflow: hidden; margin-bottom: 72px; }
+    .ethics-track { display: flex; gap: 16px; width: max-content; animation: ethics-scroll 25s linear infinite; }
+    .ethics-carousel:hover .ethics-track { animation-play-state: paused; }
+    .ethics-card {
+      width: 320px; height: 360px; min-width: 320px;
+      background: rgb(250,248,244); border-radius: 8px;
+      padding: 28px 24px; box-sizing: border-box;
+      flex-shrink: 0; overflow: hidden;
+    }
+    .ethics-card img { width: 56px; height: 56px; object-fit: contain; display: block; margin-bottom: 16px; }
+    .ethics-card h3 { font-size: var(--text-h3); font-weight: var(--fw-black); margin: 0 0 10px; color: #1a1a1a; }
+    .ethics-card p { font-size: var(--text-body); color: #555; line-height: var(--lh-relaxed); margin: 0; }
+    .values-carousel:hover .carousel-arrow,
+    .ethics-carousel:hover .carousel-arrow {
+      opacity: 1; pointer-events: auto;
+    }
+  </style>
+
+  <script>
+  (function() {
+    var offsets = {};
+
+    window.carouselShift = function(id, dir) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var track = el.querySelector('[class$="-track"], [class*="-track"]');
+      if (!track) return;
+
+      // Pause animation
+      track.style.animationPlayState = 'paused';
+
+      // Get current visual position
+      var currentX = offsets[id] || 0;
+      var step = id === 'valuesCarousel' ? 924 : 336; // slide width + gap
+      currentX -= dir * step;
+      offsets[id] = currentX;
+      track.style.transform = 'translateX(' + currentX + 'px)';
+
+      // Resume on mouse leave
+      el.addEventListener('mouseleave', function resume() {
+        offsets[id] = 0;
+        track.style.transform = '';
+        track.style.animationPlayState = '';
+        el.removeEventListener('mouseleave', resume);
+      });
+    };
+  })();
+  </script>
+
+  <!-- Responsibility -->
+  <div class="life-responsibility">
+    <h2 class="life-section-title">Responsibility</h2>
+    <p>Every company must take responsibility for the impact of its actions—whether social, environmental, or economic. At flaconi, we take all aspects of sustainability seriously, as we are committed to actively and responsibly shaping the future of our industry.</p>
+
+    <div class="resp-section">
+      <div class="resp-text">
+        <h3>Environmental Responsibility</h3>
+        <p>Developing innovative packaging, avoiding plastic, and ensuring products are safely and resource-efficiently is a challenge we embrace. Today, our flaconi shipping boxes are <strong>100% plastic-free</strong>. As a member of the <strong>Forest Stewardship Council (FSC)</strong>, we are committed to using 100% recycled packaging materials.</p>
+        <p>Our commitment extends to our infrastructure. Our logistics center runs on <strong>100% renewable energy</strong>, and we fully offset the emissions from our heating system. At our headquarters, we further reduce our carbon footprint through <strong>Smart Heating</strong> and <strong>Smart Lighting</strong> solutions.</p>
+      </div>
+      <div class="resp-img">
+        <img src="/assets/images/environmental.jpg" alt="Environmental responsibility" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="resp-img-placeholder" style="display:none;">environmental.jpg</div>
+      </div>
+    </div>
+
+    <div class="resp-section reverse">
+      <div class="resp-text">
+        <h3>Social Responsibility</h3>
+        <p>Diversity makes us better. It opens up new perspectives and allows every one to discover their true self and embrace their individuality. Our culture is shaped by <strong>openness, tolerance, and solidarity</strong>. We actively promote talent and diversity while prioritizing the physical and mental health and overall well-being of our colleagues.</p>
+      </div>
+      <div class="resp-img">
+        <img src="/assets/images/social.jpg" alt="Social responsibility" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+        <div class="resp-img-placeholder" style="display:none;">social.jpg</div>
+      </div>
+    </div>
+  </div>
+</div>

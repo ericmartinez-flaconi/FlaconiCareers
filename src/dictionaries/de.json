@@ -1,0 +1,48 @@
+{
+  "common": {
+    "about": "Über uns",
+    "locations": "Standorte",
+    "life": "Leben bei flaconi",
+    "hire": "Wie wir einstellen",
+    "jobs": "Jobs",
+    "cookie_text": "Wir verwenden Cookies, um Ihr Erlebnis zu verbessern. Durch den weiteren Besuch dieser Website erklären Sie sich mit unserer Verwendung von Cookies einverstanden.",
+    "cookie_accept": "Akzeptieren",
+    "footer_imprint": "Impressum",
+    "footer_privacy": "Datenschutz"
+  },
+  "home": {
+    "hero_title": "Gestalte die Zukunft von Beauty-Tech",
+    "hero_subtitle": "Werde Teil eines Teams von über 700 Kollegen und baue den führenden Online-Beauty-Anbieter auf.",
+    "hero_cta_pink": "Offene Stellen",
+    "hero_cta_dark": "Mehr erfahren"
+  },
+  "about": {
+    "mission_title": "Unsere Mission",
+    "mission_text": "Wir befähigen jeden, sich schön zu fühlen. Wir bedienen über 5 Millionen Kunden mit Leidenschaft.",
+    "mission_stat": "5 Millionen+ Kunden"
+  },
+  "locations": {
+    "title": "Unsere Standorte",
+    "berlin_title": "Berlin HQ",
+    "berlin_desc": "Das kreative Herz von Flaconi in der Hauptstadt.",
+    "halle_title": "Logistikzentrum Halle",
+    "halle_desc": "Wo der Zauber der Logistik passiert."
+  },
+  "life": {
+    "title": "Kultur & Abteilungen",
+    "tech": "Tech & Produkt",
+    "tech_desc": "Wir bauen robuste und skalierbare Beauty-Tech-Lösungen.",
+    "marketing": "Marketing",
+    "marketing_desc": "Wir verbreiten den Beauty-Vibe in ganz Europa."
+  },
+  "hire": {
+    "title": "Dein Weg zu Flaconi",
+    "step1": "Bewerbung",
+    "step2": "Interview",
+    "step3": "Angebot"
+  },
+  "jobs": {
+    "title": "Offene Stellen",
+    "search": "Suche nach deiner nächsten Rolle..."
+  }
+}

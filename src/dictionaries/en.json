@@ -1,0 +1,48 @@
+{
+  "common": {
+    "about": "About us",
+    "locations": "Locations",
+    "life": "Life at flaconi",
+    "hire": "How we hire",
+    "jobs": "Jobs",
+    "cookie_text": "We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies.",
+    "cookie_accept": "Accept",
+    "footer_imprint": "Imprint",
+    "footer_privacy": "Privacy Policy"
+  },
+  "home": {
+    "hero_title": "Welcome to flaconi!",
+    "hero_subtitle": "Join the fastest-growing e-commerce beauty player in Europe!",
+    "hero_cta_pink": "Our listings",
+    "hero_cta_dark": "Discover our process"
+  },
+  "about": {
+    "mission_title": "Our Mission",
+    "mission_text": "We empower everyone to feel beautiful. Serving over 5 million customers with passion.",
+    "mission_stat": "5 Million+ Customers"
+  },
+  "locations": {
+    "title": "Our Offices",
+    "berlin_title": "Berlin HQ",
+    "berlin_desc": "The creative heart of Flaconi in the capital.",
+    "halle_title": "Logistics Center Halle",
+    "halle_desc": "Where the magic of fulfillment happens."
+  },
+  "life": {
+    "title": "Culture & Departments",
+    "tech": "Tech & Product",
+    "tech_desc": "Building robust and scalable beauty-tech solutions.",
+    "marketing": "Marketing",
+    "marketing_desc": "Spreading the beauty vibe across Europe."
+  },
+  "hire": {
+    "title": "Your Journey to Flaconi",
+    "step1": "Application",
+    "step2": "Interview",
+    "step3": "Offer"
+  },
+  "jobs": {
+    "title": "Open Positions",
+    "search": "Search for your next role..."
+  }
+}

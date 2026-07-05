@@ -1,0 +1,201 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,700&display=swap" />
+<style>
+  .loc-hero {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 48px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .loc-hero img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .loc-hero-placeholder {
+    width: 100%;
+    height: 320px;
+    background: #e8e8e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: var(--text-body);
+  }
+
+  .loc-intro {
+    max-width: 1000px;
+    margin: 0 auto 72px;
+    padding: 0 16px;
+    text-align: center;
+  }
+  .loc-intro h1 {
+    font-size: var(--text-h1);
+    font-weight: var(--fw-black);
+    margin: 0 0 20px;
+    color: #1a1a1a;
+  }
+  .loc-intro p {
+    font-size: var(--text-body);
+    color: #444;
+    line-height: var(--lh-relaxed);
+
+    margin: 0 auto 12px;
+  }
+
+  .loc-section {
+    max-width: 1000px;
+    margin: 0 auto 72px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: stretch;
+  }
+  .loc-section.reverse { direction: rtl; }
+  .loc-section.reverse > * { direction: ltr; }
+
+  .loc-section img {
+    width: 100%;
+    border-radius: 6px;
+    display: block;
+    max-height: 100%;
+    object-fit: cover;
+  }
+  .loc-img-placeholder {
+    width: 100%;
+    height: 260px;
+    background: #e8e8e8;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: var(--text-body);
+  }
+
+  .loc-text h2 {
+    font-size: var(--text-h2);
+    font-weight: var(--fw-black);
+    margin: 0 0 4px;
+    color: #1a1a1a;
+  }
+  .loc-text .subtitle {
+    font-size: var(--text-body);
+    font-weight: var(--fw-bold);
+    color: #1a1a1a;
+    margin: 0 0 16px;
+  }
+  .loc-text p {
+    font-size: var(--text-body);
+    color: #444;
+    line-height: var(--lh-relaxed);
+    margin: 0 0 12px;
+  }
+  .loc-links {
+    display: flex;
+    gap: 20px;
+    margin-top: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .loc-links a {
+    font-size: var(--text-body);
+    font-weight: var(--fw-bold);
+    color: #1a1a1a;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border-bottom: 1.5px solid #1a1a1a;
+    padding-bottom: 1px;
+  }
+  .loc-links a:hover { color: #7c3aed; border-color: #7c3aed; }
+  .loc-links .maps {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: var(--text-body);
+    color: #444;
+    text-decoration: none;
+  }
+  .loc-links .maps:hover { color: #1a1a1a; }
+
+  @media (max-width: 640px) {
+    .loc-section { grid-template-columns: 1fr; }
+    .loc-section.reverse { direction: ltr; }
+  }
+</style>
+
+<!-- Hero team photo -->
+<div class="loc-hero">
+  <img src="/assets/images/locationsHero.jpg" alt="flaconi Team" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+  <div class="loc-hero-placeholder" style="display:none;">Team-Foto — locations-hero.jpg in public/assets/images/ ablegen</div>
+</div>
+
+<!-- Intro -->
+<div class="loc-intro">
+  <h1>Standorte</h1>
+  <p>Rund 700 Kolleg:innen arbeiten gemeinsam an unseren zwei Hauptstandorten und verfolgen gemeinsam unsere Mission, über 3,6 Millionen aktive Kund:innen mit dem bestmöglichen Einkaufserlebnis zu begeistern.</p>
+  <p>Darüber hinaus bieten wir unseren Kund:innen ein einzigartiges Offline-Erlebnis. Unser flaconi Store besticht durch ein innovatives Konzept mit Showroom-Atmosphäre, in dem du ein kuratiertes Portfolio aus Luxus-, Nischen- und Haarmarken hautnah erleben kannst.</p>
+</div>
+
+<!-- Berlin -->
+<div class="loc-section">
+  <div class="loc-text">
+    <h2>Berlin</h2>
+    <p class="subtitle">Die perfekte Mischung!</p>
+    <p>Unser Hauptsitz im Herzen von Berlin-Charlottenburg vereint alle zentralen Business-, Tech- und Markenfunktionen. In unserem modernen Büro „The Benjamin" mit Blick auf die Spree bieten über 5.050 m² Raum für Innovation, Zusammenarbeit und Teamgeist – ein Ort, der nicht nur zum Arbeiten, sondern zum gemeinsamen Gestalten der Zukunft einlädt.</p>
+    <p>Alle offenen Stellen am Hauptstandort findest du hier:</p>
+    <div class="loc-links">
+      <a href="/de/jobs">Unsere Stellen ›</a>
+      <a class="maps" href="https://maps.google.com/?q=flaconi+Berlin" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Google Maps
+      </a>
+    </div>
+  </div>
+  <div>
+    <img src="/assets/images/Berlin.jpg" alt="Berliner Büro" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+    <div class="loc-img-placeholder" style="display:none;">berlin-office.jpg</div>
+  </div>
+</div>
+
+<!-- Halle -->
+<div class="loc-section reverse">
+  <div class="loc-text">
+    <h2>Halle</h2>
+    <p class="subtitle">Das Herz unserer Logistik!</p>
+    <p>Im April 2021 haben wir unser Logistikzentrum „Polarstern" im Star Park bei Halle (Saale) eröffnet. Auf einer Gesamtfläche von 28.000 m² bearbeiten wir täglich rund 60.000 Bestellungen – unterstützt von einem hochmodernen, halbautomatisierten Lagersystem. Der Standort liegt direkt an der A14 und ist sowohl mit dem Auto als auch mit öffentlichen Verkehrsmitteln gut erreichbar.</p>
+    <p>Unser innovatives Lagersystem und das engagierte Team vor Ort machen diesen Arbeitsplatz wirklich einzigartig.</p>
+    <div class="loc-links">
+      <a href="/de/jobs">Unsere Stellen in Halle ›</a>
+      <a class="maps" href="https://maps.google.com/?q=flaconi+Halle+Saale" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+        Google Maps
+      </a>
+    </div>
+  </div>
+  <div>
+    <img src="/assets/images/Halle.jpg" alt="Lagerhalle Halle" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+    <div class="loc-img-placeholder" style="display:none;">halle-warehouse.jpg</div>
+  </div>
+</div>
+
+<!-- Offline Beauty Stores -->
+<div class="loc-section">
+  <div class="loc-text">
+    <h2>Offline Beauty Stores</h2>
+    <p class="subtitle">Beauty auf seine eigene Art!</p>
+    <p>Möchtest du flaconi hautnah erleben? Besuche unseren einzigartigen Concept Store in Berlin-Mitte, wo eine kuratierte Auswahl an Top-Marken und exklusiven Produkten auf dich wartet – inklusive eigenem Haarsalon-Bereich. Ob hochwertige Düfte, Hautpflege oder Make-up – unser Offline-Store in der Leipziger Straße 36 ist der perfekte Ort zum Entdecken und Stöbern. Lass dich von unserem Team aus wunderbaren Stylist:innen und Make-up-Artist:innen fachkundig beraten.</p>
+    <p>Unser Team freut sich darauf, dich willkommen zu heißen! Alle aktuellen Store-Infos, kommende Events und die Buchung von Terminen findest du auf unserer Website.</p>
+    <div class="loc-links">
+      <a href="https://www.flaconi-store.de" target="_blank" rel="noopener">www.flaconi-store.de ›</a>
+    </div>
+  </div>
+  <div>
+    <img src="/assets/images/OfflineBeautyStores.jpg" alt="flaconi Store" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+    <div class="loc-img-placeholder" style="display:none;">flaconi-store.jpg</div>
+  </div>
+</div>

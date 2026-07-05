@@ -1,0 +1,338 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,700&display=swap" />
+<style>
+  /* ── Hero ── */
+  .home-hero {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 72px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .home-hero img {
+    width: 100%;
+    display: block;
+    max-height: 480px;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .home-hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 48px;
+  }
+  .home-hero-title {
+    font-size: var(--text-hero);
+    font-weight: var(--fw-black);
+    color: #fff;
+    text-transform: uppercase;
+    line-height: var(--lh-tight);
+    margin: 0 0 16px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .home-hero-subtitle {
+    display: inline-block;
+    background: #d9b8f3;
+    color: #1a1a1a;
+    font-size: var(--text-section-label);
+    font-style: italic;
+    font-weight: 600;
+    padding: 8px 16px;
+    line-height: var(--lh-normal);
+  }
+
+  /* ── Welcome Section ── */
+  .home-welcome {
+    max-width: 1000px;
+    margin: 0 auto 72px;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 32px;
+    align-items: start;
+    padding: 0 16px;
+  }
+  .home-welcome > a {
+    align-self: stretch;
+    background: #ddccf4;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .home-welcome > a img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;
+  }
+  .home-welcome h2 {
+    font-size: var(--text-h2);
+    font-weight: var(--fw-black);
+    margin: 0 0 8px;
+    color: #1a1a1a;
+  }
+  .home-welcome .subtitle {
+    font-size: var(--text-subtitle);
+    font-weight: var(--fw-bold);
+    margin: 0 0 16px;
+    color: #1a1a1a;
+  }
+  .home-welcome p {
+    font-size: var(--text-body);
+    color: #444;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  .home-open-roles {
+    background: #ede9f6;
+    border-radius: 6px;
+    padding: 28px 24px;
+    text-decoration: none;
+    display: block;
+    color: #1a1a1a;
+    transition: background 0.2s;
+  }
+  .home-open-roles:hover { background: #d9b8f3; }
+  .home-open-roles .icon { font-size: var(--text-h2); margin-bottom: 12px; display: block; }
+  .home-open-roles span {
+    font-size: var(--text-tagline);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-normal);
+  }
+
+  /* ── Flip Cards ── */
+  .home-flip-section {
+    max-width: 1000px;
+    margin: 0 auto 24px;
+    padding: 0 16px;
+  }
+  .home-flip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .flip-card {
+    height: 300px;
+    perspective: 1000px;
+    cursor: pointer;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(-180deg);
+  }
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .flip-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .flip-card-front .card-label {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: var(--text-h2);
+    font-style: italic;
+    font-weight: var(--fw-bold);
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+    letter-spacing: -0.01em;
+  }
+  .flip-card-back {
+    background: rgb(250, 248, 244);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 24px;
+  }
+  .flip-card-back p {
+    font-size: var(--text-body);
+    color: #1a1a1a;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .flip-card-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-nav);
+    font-weight: var(--fw-bold);
+    color: #1a1a1a;
+    text-decoration: none;
+    margin-top: 16px;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 2px;
+  }
+  .flip-card-back a:hover { color: #7c3aed; border-color: #7c3aed; }
+  .home-flip-hint {
+    max-width: 1000px;
+    margin: 0 auto 72px;
+    padding: 0 16px;
+    font-size: var(--text-nav);
+    color: #666;
+    text-align: center;
+  }
+
+  /* ── Stay Tuned ── */
+  .home-stay-tuned {
+    max-width: 1000px;
+    margin: 0 auto 72px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .home-stay-tuned img {
+    width: 100%;
+    border-radius: 6px;
+    display: block;
+    max-height: 300px;
+    object-fit: cover;
+  }
+  .home-stay-tuned h2 {
+    font-size: var(--text-h2);
+    font-weight: var(--fw-black);
+    margin: 0 0 12px;
+    color: #1a1a1a;
+  }
+  .home-stay-tuned p {
+    font-size: var(--text-body);
+    color: #444;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  .home-stay-tuned p a { color: #1a1a1a; text-decoration: underline; }
+  .home-social-icons {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .home-social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 50%;
+    color: #1a1a1a;
+    text-decoration: none;
+    font-size: var(--text-nav);
+    font-weight: var(--fw-bold);
+    transition: background 0.2s, color 0.2s;
+  }
+  .home-social-icons a:hover { background: #1a1a1a; color: #fff; }
+
+  @media (max-width: 640px) {
+    .home-welcome { grid-template-columns: 1fr; }
+    .home-flip-grid { grid-template-columns: 1fr; }
+    .home-stay-tuned { grid-template-columns: 1fr; }
+    .home-hero-title { font-size: var(--text-h1); }
+    .home-hero-subtitle { font-size: var(--text-h3); }
+  }
+</style>
+
+<!-- Hero Banner -->
+<div class="home-hero">
+  <video autoplay muted loop playsinline style="width:100%;display:block;max-height:480px;object-fit:cover;object-position:center top;">
+    <source src="/assets/video/250915_flaconi_CompanyVideo2526_V05_FINAL_HighRes.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- Welcome Section -->
+<div class="home-welcome">
+  <div>
+    <h2>Willkommen bei flaconi!</h2>
+    <p class="subtitle">Werde Teil des am schnellsten wachsenden E-Commerce-Beauty-Unternehmens in Europa!</p>
+    <p>Mit 5 Millionen aktiven Kund:innen ist flaconi Deutschlands führender Online-Händler für Beauty und Parfum. Das umfangreiche Portfolio des Online-Shops umfasst rund 1.000 nationale und internationale Marken sowie 50.000 Produkte. Mit Kategorien wie Parfum, Hautpflege, Make-up, Haarpflege, Naturkosmetik, Beauty-Tools und Accessoires deckt der Online-Shop alle Produktsegmente ab und bietet eine vielfältige Auswahl für individuelle und alltägliche Beauty-Routinen.</p>
+    <p>Wir sind immer auf der Suche nach mutigen und leistungsorientierten Talenten, die gemeinsam mit uns die Zukunft der Beauty-Tech-Branche gestalten möchten. Werde Teil unseres agilen, internationalen und dynamischen Umfelds, in dem Teamarbeit und Innovation unseren Arbeitsalltag prägen.</p>
+  </div>
+  <a href="/de/jobs"><img src="/assets/images/explore.png" alt="Entdecke unsere offenen Stellen" style="width:100%;display:block;border-radius:6px;" /></a>
+</div>
+
+<!-- Flip Cards -->
+<div class="home-flip-section">
+  <div class="home-flip-grid">
+
+    <div class="flip-card" onclick="this.classList.toggle('flipped')" onmouseleave="this.classList.remove('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="/assets/images/how-we-hire.png" alt="Wie wir einstellen" />
+          <span class="card-label">Wie wir einstellen</span>
+        </div>
+        <div class="flip-card-back">
+          <p>Entdecke unseren Interview-Prozess.</p>
+          <a href="https://www.flaconi.de/karriere/de/karriere/" target="_self">Mehr über unseren Recruiting-Prozess ›</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('flipped')" onmouseleave="this.classList.remove('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="/assets/images/career-bg.jpg" alt="Karriere" />
+          <span class="card-label">Karriere</span>
+        </div>
+        <div class="flip-card-back">
+          <p><strong>Suchst du nach der richtigen nächsten Herausforderung, die Tech und Beauty verbindet?</strong><br><br>Schau dir unsere aktuellen offenen Stellen unten an. Wir freuen uns auf deine Bewerbung!</p>
+          <a href="https://www.flaconi.de/karriere/de/stellenangebote/" target="_blank">Aktuelle Ausschreibungen ›</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('flipped')" onmouseleave="this.classList.remove('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="/assets/images/life-flaconi.png" alt="Leben bei flaconi" />
+          <span class="card-label">Leben bei flaconi</span>
+        </div>
+        <div class="flip-card-back">
+          <p>Wir sind stolz auf unsere Erfolge – aber noch stolzer darauf, wie wir sie erreichen. Unsere Unternehmenskultur vereint Ehrgeiz, Spaß und Innovation. Wir glauben daran, unsere Vision gemeinsam zu verwirklichen.<br><br>Bereit, einer Kultur beizutreten, die in dich investiert? Entdecke weitere Einblicke in unsere Arbeitskultur.</p>
+          <a href="https://www.flaconi.de/karriere/de/culture/" target="_self">Weitere Einblicke ›</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="home-flip-hint"><svg style="display:inline-block;vertical-align:middle;margin-right:6px;" width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0L0 14L3.5 10.5L5.5 15.5L7.5 14.5L5.5 9.5L10 9.5L0 0Z" fill="#444"/></svg>Klick auf die Kacheln, um mehr über unsere Bereiche zu erfahren</div>
+
+<!-- Stay Tuned -->
+<div class="home-stay-tuned">
+  <img src="/assets/images/stay-tunned.jpg" alt="Bleib auf dem Laufenden" />
+  <div>
+    <h2>Bleib auf dem Laufenden</h2>
+    <p>Bei flaconi bewegen wir uns schnell. Geleitet von unseren Werten <strong>#EmbraceChange</strong> und <strong>#BuildFast2Last</strong> passiert immer etwas – von internationalen Shop-Launches bis hin zu unvergesslichen Team-Events.</p>
+    <p>Wir möchten dich auf dieser Reise dabei haben. Folge uns in den <a href="#">sozialen Medien</a> oder schau in unseren Blog für einen Blick hinter die Kulissen des Lebens bei flaconi. Für das volle Beauty-Erlebnis und die neuesten Trends lade dir unsere <a href="#">App</a> herunter und abonniere unseren <a href="#">Newsletter!</a></p>
+    <div class="home-social-icons">
+      <a href="#" title="Facebook">f</a>
+      <a href="#" title="Instagram">in</a>
+      <a href="#" title="LinkedIn">li</a>
+      <a href="#" title="Kununu">k</a>
+    </div>
+  </div>
+</div>

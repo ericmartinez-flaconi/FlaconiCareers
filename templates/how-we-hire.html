@@ -1,0 +1,282 @@
+<style>
+
+  .hwh-wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px; }
+
+  /* Hero */
+  .hwh-hero { max-width: 1000px; margin: 0 auto 48px; border-radius: 8px; overflow: hidden; }
+  .hwh-hero img { width: 100%; display: block; max-height: 400px; object-fit: cover; }
+  .hwh-hero-mock { width: 100%; height: 320px; background: #e8e8e8; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: var(--text-body); margin-bottom: 48px; }
+
+  /* Intro */
+  .hwh-intro { text-align: center; margin-bottom: 48px; }
+  .hwh-intro h1 { font-size: var(--text-h1); font-weight: var(--fw-black); margin: 0 0 12px; }
+  .hwh-intro p { font-size: var(--text-body); color: #444; line-height: var(--lh-relaxed);  }
+
+  /* Recruitment carousel */
+  .hwh-process { margin-bottom: 64px; }
+  .hwh-process h2 { font-size: var(--text-section-label); font-weight: var(--fw-black); text-align: center; margin: 0 0 32px; }
+
+  @keyframes process-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .process-carousel { position: relative; overflow: hidden; border-radius: 8px; }
+  .process-carousel:hover .process-track { animation-play-state: paused; }
+  .process-carousel:hover .carousel-arrow { opacity: 1; pointer-events: auto; }
+  .process-track { display: flex; width: max-content; animation: process-scroll 36s linear infinite; }
+  .process-card {
+    width: 900px; min-width: 900px; height: 420px;
+    display: grid; grid-template-columns: 2fr 3fr;
+    flex-shrink: 0; border-radius: 8px; overflow: hidden;
+    margin-right: 24px;
+  }
+  .process-card-text {
+    background: rgb(250,248,244);
+    padding: 36px 32px;
+    display: flex; flex-direction: column; justify-content: flex-start;
+  }
+  .process-card-text .process-icon { width: 44px; height: 44px; object-fit: contain; display: block; margin-bottom: 16px; }
+  .process-card-text h3 { font-size: var(--text-h2); font-weight: var(--fw-black); margin: 0 0 12px; }
+  .process-card-text p { font-size: var(--text-body); color: #444; line-height: var(--lh-relaxed); margin: 0; flex: 1; }
+  .process-card-text .step-label { font-size: var(--text-caption); font-weight: var(--fw-bold); color: #aaa; margin-top: 16px; }
+  .process-card-img { overflow: hidden; }
+  .process-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .process-card-mock { width: 100%; height: 100%; background: #e0e0e0; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: var(--text-small); }
+
+  /* CV / AI images */
+  .hwh-guides { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .hwh-guides a { display: block; border-radius: 8px; overflow: hidden; }
+  .hwh-guides img { width: 100%; display: block; border-radius: 8px; }
+  .hwh-guides-mock { width: 100%; aspect-ratio: 1; background: #e8e8e8; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: var(--text-small); text-align: center; padding: 16px; box-sizing: border-box; }
+
+  /* Kununu */
+  .hwh-kununu { display: flex; align-items: center; gap: 32px; margin-bottom: 64px; flex-wrap: nowrap; padding: 32px 0; }
+  .hwh-kununu img { height: 80px !important; flex-shrink: 0; }
+  .hwh-kununu p { font-size: 1.05rem; font-weight: var(--fw-bold); color: #1a1a1a; margin: 0; line-height: var(--lh-relaxed); flex: 1; }
+
+  /* TA Team */
+  .hwh-team { margin-bottom: 64px; text-align: center; }
+  .hwh-team h2 { font-size: var(--text-section-label); font-weight: var(--fw-black); margin: 0 0 24px; }
+  .hwh-team img { width: 100%; display: block; border-radius: 8px; max-height: 440px; object-fit: cover; margin-bottom: 16px; }
+  .hwh-team-mock { width: 100%; height: 380px; background: #e8e8e8; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #aaa; font-size: var(--text-body); margin-bottom: 16px; }
+  .hwh-team p { font-size: var(--text-body); color: #444; line-height: var(--lh-relaxed);  }
+  .hwh-team a { color: #1a1a1a; }
+
+  /* FAQs */
+  .hwh-faqs { margin-bottom: 72px; }
+  .hwh-faqs h2 { font-size: var(--text-section-label); font-weight: var(--fw-black); text-align: center; margin: 0 0 24px; }
+  .faq-item { border-bottom: 1px solid #e0e0e0; }
+  .faq-btn {
+    width: 100%; background: none; border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0; text-align: left; gap: 12px;
+  }
+  .faq-btn span { font-size: 1rem; color: #1a1a1a; font-weight: var(--fw-bold); display: flex; align-items: center; gap: 8px; }
+  .faq-btn .faq-icon { font-size: 1rem; color: #aaa; flex-shrink: 0; }
+  .faq-chevron { font-size: 0.9rem; color: #666; transition: transform 0.2s; flex-shrink: 0; }
+  .faq-btn.open .faq-chevron { transform: rotate(180deg); }
+  .faq-body { display: none; padding: 0 0 16px 28px; }
+  .faq-body.open { display: block; }
+  .faq-body p, .faq-body ul { font-size: var(--text-body); color: #444; line-height: var(--lh-relaxed); margin: 0 0 8px; }
+  .faq-body ul { padding-left: 20px; }
+
+  /* Shared arrow styles */
+  .carousel-arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    background: rgba(30,30,30,0.75); border: none; cursor: pointer;
+    width: 36px; height: 36px; border-radius: 6px; z-index: 10;
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-size: 1rem; transition: background 0.2s, opacity 0.2s;
+    opacity: 0; pointer-events: none;
+  }
+  .carousel-arrow:hover { background: rgba(30,30,30,1); }
+  .carousel-arrow-prev { left: 12px; }
+  .carousel-arrow-next { right: 12px; }
+</style>
+
+<!-- Hero -->
+<div class="hwh-wrap">
+  <div class="hwh-hero">
+    <img src="/assets/images/Hero-add-how-we-hire-hero.jpg" alt="Your career at flaconi"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+    <div class="hwh-hero-mock" style="display:none;">Hero image — add how-we-hire-hero.jpg</div>
+  </div>
+
+  <!-- Intro -->
+  <div class="hwh-intro">
+    <h1>Your career at flaconi</h1>
+    <p><strong>#WeCommerce</strong> thrives on our partners, our customers, and especially our colleagues. We are excited that you are interested in flaconi as an employer and look forward to getting to know you during the recruitment process.</p>
+  </div>
+
+  <!-- Recruitment Process -->
+  <div class="hwh-process">
+    <h2>Recruitment Process Overview</h2>
+    <div class="process-carousel" id="processCarousel">
+      <button class="carousel-arrow carousel-arrow-prev" onclick="carouselShift('processCarousel', -1)">&#8249;</button>
+      <button class="carousel-arrow carousel-arrow-next" onclick="carouselShift('processCarousel', 1)">&#8250;</button>
+      <div class="process-track">
+        <div class="process-card"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_pcEdit.png" alt=""><h3>Online Application</h3><p>You submit your application through our career portal.<br><br><strong>Note:</strong> If you sign up for <a href="https://my.greenhouse.io/users/sign_in">MyGreenhouse</a> while applying, this will provide you with a clear, real-time overview of exactly where you are in our recruitment process.</p><div class="step-label">Step 1/6</div></div><div class="process-card-img"><img src="/assets/images/Online-application.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="process-card"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_idCheck.png" alt=""><h3>Application Review</h3><p>We review your documents in coordination with the relevant department.</p><div class="step-label">Step 2/6</div></div><div class="process-card-img"><img src="/assets/images/Application-review.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="process-card"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_question.png" alt=""><h3>Getting to Know Each Other</h3><p>If your application stands out, you'll begin your personalized recruitment journey with us. Because every role is unique, we tailor the steps to fit the specific position.</p><div class="step-label">Step 3/6</div></div><div class="process-card-img"><img src="/assets/images/Getting-to-know-each-other.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="process-card"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_selection.png" alt=""><h3>We Choose Each Other!</h3><p>If we both decide that it's a match, you will receive a job offer from us. We believe in a personal touch, so we will first contact you via video call to share the good news.</p><div class="step-label">Step 4/6</div></div><div class="process-card-img"><img src="/assets/images/We-choose-each-other.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="process-card"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_highfive.png" alt=""><h3>All Details Clear</h3><p>Once all the details regarding your start are finalized, we'll begin preparing your onboarding. We make sure everything is ready so you can hit the ground running from day one.</p><div class="step-label">Step 5/6</div></div><div class="process-card-img"><img src="/assets/images/All-details-clear.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="process-card"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_rocket.png" alt=""><h3>Welcome to flaconi!</h3><p>In the final step, you will receive all the essential information for your first day. We give you a warm welcome and guide you through your tasks step by step.</p><div class="step-label">Step 6/6</div></div><div class="process-card-img"><img src="/assets/images/Welcome-to-flaconi.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <!-- duplicates for seamless loop -->
+        <div class="process-card" aria-hidden="true"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_pcEdit.png" alt=""><h3>Online Application</h3><p>You submit your application through our career portal.</p><div class="step-label">Step 1/6</div></div><div class="process-card-img"><img src="/assets/images/Online-application.png" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="process-card" aria-hidden="true"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_idCheck.png" alt=""><h3>Application Review</h3><p>We review your documents in coordination with the relevant department.</p><div class="step-label">Step 2/6</div></div><div class="process-card-img"><img src="/assets/images/Application-review.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="process-card" aria-hidden="true"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_question.png" alt=""><h3>Getting to Know Each Other</h3><p>If your application stands out, you'll begin your personalized recruitment journey.</p><div class="step-label">Step 3/6</div></div><div class="process-card-img"><img src="/assets/images/Getting-to-know-each-other.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="process-card" aria-hidden="true"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_selection.png" alt=""><h3>We Choose Each Other!</h3><p>If we both decide that it's a match, you will receive a job offer from us.</p><div class="step-label">Step 4/6</div></div><div class="process-card-img"><img src="/assets/images/We-choose-each-other.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="process-card" aria-hidden="true"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_highfive.png" alt=""><h3>All Details Clear</h3><p>Once all the details regarding your start are finalized, we'll begin preparing your onboarding.</p><div class="step-label">Step 5/6</div></div><div class="process-card-img"><img src="/assets/images/All-details-clear.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+        <div class="process-card" aria-hidden="true"><div class="process-card-text"><img class="process-icon" src="https://www.flaconi.de/karriere/wp-content/uploads/2024/04/230314_rocket.png" alt=""><h3>Welcome to flaconi!</h3><p>In the final step, you will receive all the essential information for your first day.</p><div class="step-label">Step 6/6</div></div><div class="process-card-img"><img src="/assets/images/Welcome-to-flaconi.jpg" alt="" style="width:100%;height:100%;object-fit:cover;display:block;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CV + AI Guides -->
+  <div class="hwh-guides">
+    <a href="/en/blog/cv-interview-guide">
+      <img src="/assets/images/interview-guide.jpg" alt="Check our CV & Interview Guide"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      <div class="hwh-guides-mock" style="display:none;">CV & Interview Guide image<br>how-we-hire-cv.jpg</div>
+    </a>
+    <a href="/en/blog/using-ai-in-interviews">
+      <img src="/assets/images/AI-how-we-hire.jpg" alt="AI in Interviews"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+      <div class="hwh-guides-mock" style="display:none;">AI in Interviews image<br>how-we-hire-ai.jpg</div>
+    </a>
+  </div>
+
+  <!-- Kununu -->
+  <div class="hwh-kununu">
+    <a href="https://kununu.com/de/flaconi" target="_blank" rel="noopener">
+      <img src="https://widgets.kununu.com/widget_score_review_count_logo_small/profiles/ef343987-f06c-41b4-859b-8dba0054c814" alt="kununu widget" style="height:48px;display:block;" />
+    </a>
+    <p>See here how other applicants experienced the recruiting process with us – or feel free to share your own feedback with us.</p>
+  </div>
+
+  <!-- Talent Acquisition Team -->
+  <div class="hwh-team">
+    <h2>Get to know our Talent Acquisition team</h2>
+    <img src="/assets/images/How-we-hire-Team.jpg" alt="Talent Acquisition Team"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+    <div class="hwh-team-mock" style="display:none;">TA Team photo — add how-we-hire-team.jpg</div>
+    <p>Our Talent Acquisition Team supports you along the whole process. If you have any general questions about the recruiting process or about flaconi as a company, feel free to contact us anytime at <a href="mailto:jobs@flaconi.de">jobs@flaconi.de</a>.</p>
+  </div>
+
+  <!-- FAQs -->
+  <div class="hwh-faqs">
+    <h2>FAQs</h2>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        <span><span class="faq-icon">○</span> What should I include in my application?</span>
+        <span class="faq-chevron">&#8964;</span>
+      </button>
+      <div class="faq-body">
+        <ul>
+          <li>A complete CV</li>
+          <li>Relevant certificates</li>
+          <li>Other qualification proofs, such as certificates from relevant training and continuing education</li>
+          <li>Documentation of volunteer engagement</li>
+        </ul>
+        <p>Our application form outlines all the necessary documents and additional information we require.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        <span><span class="faq-icon">○</span> How do I submit my application?</span>
+        <span class="faq-chevron">&#8964;</span>
+      </button>
+      <div class="faq-body">
+        <p>Please apply through our career page. In the job postings, you'll find the designated contact person. For data protection reasons, we cannot accept applications by post. Please apply exclusively online.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        <span><span class="faq-icon">○</span> Are there fixed start dates?</span>
+        <span class="faq-chevron">&#8964;</span>
+      </button>
+      <div class="faq-body">
+        <p>Yes, we generally hire on the 1st of each month. However, we understand that not every candidate is available immediately and want to offer flexibility. Please discuss this with the recruiter.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        <span><span class="faq-icon">○</span> Will my travel expenses be reimbursed, and how can I submit them?</span>
+        <span class="faq-chevron">&#8964;</span>
+      </button>
+      <div class="faq-body">
+        <p>Most of our interviews will take place remotely. However, if you need to travel for an interview, we will cover your travel expenses. Your recruiter will clarify everything before you book your travel.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        <span><span class="faq-icon">○</span> Can I apply for multiple positions at the same time?</span>
+        <span class="faq-chevron">&#8964;</span>
+      </button>
+      <div class="faq-body">
+        <p>Yes, that is possible. We are pleased if there are several roles that interest you. However, please make sure to clearly express your interest and expertise for each specific position.</p>
+      </div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-btn">
+        <span><span class="faq-icon">○</span> How can I stay up-to-date on current career opportunities and news at flaconi?</span>
+        <span class="faq-chevron">&#8964;</span>
+      </button>
+      <div class="faq-body">
+        <p>Follow us on <a href="https://www.linkedin.com/company/flaconi-gmbh/">LinkedIn</a> or regularly check our career page. We share not only what's happening at our company but also the latest vacancies.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  function initFaqs() {
+    document.querySelectorAll('.faq-btn').forEach(function(btn) {
+      if (btn.dataset.faqInit) return;
+      btn.dataset.faqInit = '1';
+      btn.addEventListener('click', function() {
+        var body = btn.nextElementSibling;
+        var isOpen = body.classList.contains('open');
+        document.querySelectorAll('.faq-body').forEach(function(b) { b.classList.remove('open'); });
+        document.querySelectorAll('.faq-btn').forEach(function(b) { b.classList.remove('open'); });
+        if (!isOpen) { body.classList.add('open'); btn.classList.add('open'); }
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFaqs);
+  } else {
+    initFaqs();
+  }
+})()
+
+// Extend carouselShift for process carousel
+(function() {
+  if (!window.carouselShift) {
+    window.carouselShift = function(id, dir) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      var track = el.querySelector('.process-track, .ethics-track, .values-carousel-track');
+      if (!track) return;
+      track.style.animationPlayState = 'paused';
+      var offsets = window._carouselOffsets = window._carouselOffsets || {};
+      var step = id === 'processCarousel' ? 336 : 924;
+      offsets[id] = (offsets[id] || 0) - dir * step;
+      track.style.transform = 'translateX(' + offsets[id] + 'px)';
+      el.addEventListener('mouseleave', function resume() {
+        offsets[id] = 0;
+        track.style.transform = '';
+        track.style.animationPlayState = '';
+        el.removeEventListener('mouseleave', resume);
+      });
+    };
+  }
+})();
+</script>

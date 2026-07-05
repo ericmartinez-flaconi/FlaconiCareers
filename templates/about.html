@@ -1,0 +1,75 @@
+<style>
+  @keyframes cert-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .cert-carousel { overflow: hidden; margin: 32px auto; max-width: 1000px; padding: 0 24px; }
+  .cert-track {
+    display: flex; width: max-content; align-items: center; gap: 48px;
+    animation: cert-scroll 20s linear infinite;
+  }
+  .cert-carousel:hover .cert-track { animation-play-state: paused; }
+  .cert-track img { height: 64px; width: auto; object-fit: contain; display: block; }
+</style>
+
+<div class="cert-carousel">
+  <div class="cert-track">
+    <img src="/assets/images/Certification_IHK.png" alt="IHK Certification" />
+    <img src="/assets/images/Certification_social.png" alt="Social Certification" />
+    <img src="/assets/images/certificaiton_pride.png" alt="Pride Certification" />
+    <img src="/assets/images/certification_kununu.png" alt="Kununu Certification" />
+    <!-- duplicates for seamless loop -->
+    <img src="/assets/images/Certification_IHK.png" alt="" aria-hidden="true" />
+    <img src="/assets/images/Certification_social.png" alt="" aria-hidden="true" />
+    <img src="/assets/images/certificaiton_pride.png" alt="" aria-hidden="true" />
+    <img src="/assets/images/certification_kununu.png" alt="" aria-hidden="true" />
+  </div>
+</div>
+
+<div class="space-y-24 md:space-y-32 pb-32">
+  <!-- Mission Statement - Full Fidelity -->
+  <section class="container-flaconi pt-24">
+    <div class="max-w-4xl">
+      <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-12 leading-[0.9]">
+        We empower everyone to <span class="text-flaconi-pink">feel beautiful.</span>
+      </h2>
+      <p class="text-xl md:text-2xl text-flaconi-dark font-medium leading-relaxed mb-12">
+        With 5 million active customers, flaconi is Germany’s leading online retailer for beauty and perfume.
+      </p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-16 border-t border-flaconi-border pt-16">
+      <div class="space-y-6">
+        <h3 class="text-xs font-black uppercase tracking-[0.2em] text-flaconi-pink">Our Vision</h3>
+        <p class="text-lg text-flaconi-muted leading-relaxed">
+          The online shop’s extensive portfolio consists of around 1,000 national and international brands and 50,000 products. With categories such as perfume, skincare, makeup, haircare, natural cosmetics, beauty tools, and accessories, the online shop covers all product segments.
+        </p>
+      </div>
+      <div class="bg-flaconi-bgSubtle p-12 rounded-flaconi flex flex-col justify-center">
+        <span class="text-7xl font-black text-flaconi-dark mb-4 tracking-tighter italic">5M+</span>
+        <span class="text-xs font-black uppercase tracking-[0.3em] text-flaconi-pink">Active Customers Across Europe</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team/Scale Section -->
+  <section class="bg-flaconi-dark text-white overflow-hidden py-32">
+    <div class="container-flaconi">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+        <div class="space-y-8">
+          <h2 class="text-4xl md:text-6xl font-black uppercase tracking-tighter leading-[0.9]">
+            700+ Talents <br/> 60+ Nations
+          </h2>
+          <p class="text-xl text-gray-400 leading-relaxed">
+            Join our agile, international, and fast-paced environment where teamwork and innovation define our daily work.
+          </p>
+          <div class="flex gap-4">
+             <div class="px-6 py-3 border border-white/20 rounded-full text-xs font-bold uppercase tracking-widest bg-white/5">Berlin HQ</div>
+             <div class="px-6 py-3 border border-white/20 rounded-full text-xs font-bold uppercase tracking-widest bg-white/5">Halle Logistics</div>
+          </div>
+        </div>
+        <div class="aspect-square bg-flaconi-pink/20 rounded-full blur-[120px] animate-pulse"></div>
+      </div>
+    </div>
+  </section>
+</div>

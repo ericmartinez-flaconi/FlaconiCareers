@@ -1,0 +1,83 @@
+/* ============================================================
+   SHARED TEMPLATE STYLES — injected into every page template
+   Edit here, changes apply everywhere automatically.
+   ============================================================ */
+
+/* ── Template-specific colour tokens (typography scale lives in globals.css) ── */
+:root {
+  --color-text: #1a1a1a;
+  --color-muted: #444;
+  --color-subtle: #555;
+  --color-bg-subtle: rgb(250, 248, 244);
+  --color-accent: #ddccf4;
+  --color-border: #e0e0e0;
+}
+
+/* ── Page wrapper ── */
+.page-wrap {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* ── Section spacing ── */
+.section-block {
+  margin-bottom: 72px;
+}
+
+/* ── Section headings ── */
+.section-title {
+  text-align: center;
+  font-size: var(--text-section-label);
+  font-weight: var(--fw-black);
+  margin: 0 0 32px;
+  color: var(--color-text);
+}
+
+/* ── Carousel arrows (shared across all carousels) ── */
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(30, 30, 30, 0.75);
+  border: none;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1rem;
+  transition: background 0.2s, opacity 0.2s;
+  opacity: 0;
+  pointer-events: none;
+}
+.carousel-arrow:hover { background: rgba(30, 30, 30, 1); }
+.carousel-arrow-prev { left: 12px; }
+.carousel-arrow-next { right: 12px; }
+
+/* Show arrows on hover — applies to any element with data-carousel */
+[data-carousel]:hover .carousel-arrow,
+.values-carousel:hover .carousel-arrow,
+.ethics-carousel:hover .carousel-arrow,
+.process-carousel:hover .carousel-arrow {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ── Card base ── */
+.card {
+  background: var(--color-bg-subtle);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* ── Body text ── */
+p {
+  font-size: var(--text-body);
+  line-height: var(--lh-relaxed);
+  color: var(--color-muted);
+}

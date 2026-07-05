@@ -1,0 +1,411 @@
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,wght@1,700&display=swap" />
+<style>
+  /* ── Hero ── */
+  .home-hero {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 72px;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .home-hero img {
+    width: 100%;
+    display: block;
+    max-height: 480px;
+    object-fit: cover;
+    object-position: center top;
+  }
+  .home-hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 40px 48px;
+  }
+  .home-hero-title {
+    font-size: var(--text-hero);
+    font-weight: var(--fw-black);
+    color: #fff;
+    text-transform: uppercase;
+    line-height: var(--lh-tight);
+    margin: 0 0 16px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .home-hero-subtitle {
+    display: inline-block;
+    background: #d9b8f3;
+    color: #1a1a1a;
+    font-size: var(--text-section-label);
+    font-style: italic;
+    font-weight: 600;
+    padding: 8px 16px;
+    line-height: var(--lh-normal);
+  }
+
+  /* ── Welcome Section ── */
+  .home-welcome {
+    max-width: 1000px;
+    margin: 0 auto 72px;
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 32px;
+    align-items: start;
+    padding: 0 16px;
+  }
+  .home-welcome > a {
+    align-self: stretch;
+    background: #ddccf4;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    overflow: hidden;
+  }
+  .home-welcome > a img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0;
+  }
+  .home-welcome h2 {
+    font-size: var(--text-h2);
+    font-weight: var(--fw-black);
+    margin: 0 0 8px;
+    color: #1a1a1a;
+  }
+  .home-welcome .subtitle {
+    font-size: var(--text-subtitle);
+    font-weight: var(--fw-bold);
+    margin: 0 0 16px;
+    color: #1a1a1a;
+  }
+  .home-welcome p {
+    font-size: var(--text-body);
+    color: #444;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  .home-open-roles {
+    background: #ede9f6;
+    border-radius: 6px;
+    padding: 28px 24px;
+    text-decoration: none;
+    display: block;
+    color: #1a1a1a;
+    transition: background 0.2s;
+  }
+  .home-open-roles:hover { background: #d9b8f3; }
+  .home-open-roles .icon { font-size: var(--text-h2); margin-bottom: 12px; display: block; }
+  .home-open-roles span {
+    font-size: var(--text-tagline);
+    font-weight: var(--fw-bold);
+    line-height: var(--lh-normal);
+  }
+
+  /* ── Flip Cards ── */
+  .home-flip-section {
+    max-width: 1000px;
+    margin: 0 auto 24px;
+    padding: 0 16px;
+  }
+  .home-flip-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+  .flip-card {
+    height: 300px;
+    perspective: 1000px;
+    cursor: pointer;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease;
+  }
+  .flip-card.flipped .flip-card-inner {
+    transform: rotateY(-180deg);
+  }
+  .flip-card-front,
+  .flip-card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .flip-card-front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .flip-card-front .card-label {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-size: var(--text-h2);
+    font-style: italic;
+    font-weight: var(--fw-bold);
+    color: #fff;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+    letter-spacing: -0.01em;
+  }
+  .flip-card-back {
+    background: rgb(250, 248, 244);
+    transform: rotateY(180deg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 28px 24px;
+  }
+  .flip-card-back p {
+    font-size: var(--text-body);
+    color: #1a1a1a;
+    line-height: 1.6;
+    margin: 0;
+  }
+  .flip-card-back a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: var(--text-nav);
+    font-weight: var(--fw-bold);
+    color: #1a1a1a;
+    text-decoration: none;
+    margin-top: 16px;
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 2px;
+  }
+  .flip-card-back a:hover { color: #7c3aed; border-color: #7c3aed; }
+  .home-flip-hint {
+    max-width: 1000px;
+    margin: 0 auto 72px;
+    padding: 0 16px;
+    font-size: var(--text-nav);
+    color: #666;
+    text-align: center;
+  }
+
+  /* ── Stay Tuned ── */
+  .home-stay-tuned {
+    max-width: 1000px;
+    margin: 0 auto 72px;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .home-stay-tuned img {
+    width: 100%;
+    border-radius: 6px;
+    display: block;
+    max-height: 300px;
+    object-fit: cover;
+  }
+  .home-stay-tuned h2 {
+    font-size: var(--text-h2);
+    font-weight: var(--fw-black);
+    margin: 0 0 12px;
+    color: #1a1a1a;
+  }
+  .home-stay-tuned p {
+    font-size: var(--text-body);
+    color: #444;
+    line-height: 1.6;
+    margin: 0 0 12px;
+  }
+  .home-stay-tuned p a { color: #1a1a1a; text-decoration: underline; }
+  .home-social-icons {
+    display: flex;
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .home-social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid #1a1a1a;
+    border-radius: 50%;
+    color: #1a1a1a;
+    text-decoration: none;
+    font-size: var(--text-nav);
+    font-weight: var(--fw-bold);
+    transition: background 0.2s, color 0.2s;
+  }
+  .home-social-icons a:hover { background: #1a1a1a; color: #fff; }
+
+  @media (max-width: 640px) {
+    .home-welcome { grid-template-columns: 1fr; }
+    .home-flip-grid { grid-template-columns: 1fr; }
+    .home-stay-tuned { grid-template-columns: 1fr; }
+    .home-hero-title { font-size: var(--text-h1); }
+    .home-hero-subtitle { font-size: var(--text-h3); }
+  }
+</style>
+
+<!-- Hero Banner -->
+<div class="home-hero">
+  <video autoplay muted loop playsinline style="width:100%;display:block;max-height:480px;object-fit:cover;object-position:center top;">
+    <source src="/assets/video/250915_flaconi_CompanyVideo2526_V05_FINAL_HighRes.mp4" type="video/mp4">
+  </video>
+</div>
+
+<!-- Welcome Section -->
+<div class="home-welcome">
+  <div>
+    <h2>Welcome to flaconi!</h2>
+    <p class="subtitle">Join the fastest-growing e-commerce beauty player in Europe!</p>
+    <p>With 5 million active customers, flaconi is Germany's leading online retailer for beauty and perfume. The online shop's extensive portfolio consists of around 1,000 national and international brands and 50,000 products. With categories such as perfume, skincare, makeup, haircare, natural cosmetics, beauty tools, and accessories, the online shop covers all product segments and offers a diverse selection of products for individual and daily beauty routines.</p>
+    <p>We are always on the lookout for courageous and performance-driven talents ready to shape the future of the beauty tech industry with us. Join our agile, international, and fast-paced environment where teamwork and innovation define our daily work.</p>
+  </div>
+  <a href="/en/jobs"><img src="/assets/images/explore.png" alt="Explore our open roles" style="width:100%;display:block;border-radius:6px;" /></a>
+</div>
+
+<!-- Certification Carousel -->
+<style>
+  @keyframes cert-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .cert-carousel { position: relative; overflow: hidden; margin: 0 auto 32px; max-width: 1000px; }
+  .cert-carousel:hover .cert-track { animation-play-state: paused; }
+  .cert-carousel:hover .carousel-arrow { opacity: 1; pointer-events: auto; }
+  .cert-track { display: flex; width: max-content; align-items: center; gap: 120px; animation: cert-scroll 20s linear infinite; padding: 16px 0; }
+  .cert-track img { height: 120px; width: auto; object-fit: contain; display: block; flex-shrink: 0; }
+</style>
+<div class="cert-carousel" id="certCarousel">
+  <button class="carousel-arrow carousel-arrow-prev" onclick="certShift(-1)">&#8249;</button>
+  <button class="carousel-arrow carousel-arrow-next" onclick="certShift(1)">&#8250;</button>
+  <div class="cert-track" id="certTrack">
+    <img src="/assets/images/Certification_IHK.png" alt="IHK Certification" />
+    <img src="/assets/images/Certification_social.png" alt="Social Certification" />
+    <img src="/assets/images/certificaiton_pride.png" alt="Pride Certification" />
+    <img src="/assets/images/certification_kununu.png" alt="Kununu Certification" />
+    <img src="/assets/images/certification_30.png" alt="Top 30 Inspiring Workplaces" />
+    <!-- duplicates for seamless loop -->
+    <img src="/assets/images/Certification_IHK.png" alt="" aria-hidden="true" />
+    <img src="/assets/images/Certification_social.png" alt="" aria-hidden="true" />
+    <img src="/assets/images/certificaiton_pride.png" alt="" aria-hidden="true" />
+    <img src="/assets/images/certification_kununu.png" alt="" aria-hidden="true" />
+    <img src="/assets/images/certification_30.png" alt="" aria-hidden="true" />
+  </div>
+</div>
+<script>
+(function() {
+  var track = document.getElementById('certTrack');
+  var offset = 0;
+  window.certShift = function(dir) {
+    var items = track.querySelectorAll('img:not([aria-hidden])');
+    if (!items.length) return;
+    var itemWidth = items[0].offsetWidth + 48;
+    track.style.animationPlayState = 'paused';
+    offset += dir * itemWidth;
+    var max = items.length * itemWidth;
+    if (offset < 0) offset += max;
+    if (offset >= max) offset -= max;
+    track.style.transform = 'translateX(-' + offset + 'px)';
+    clearTimeout(track._resumeTimer);
+    track._resumeTimer = setTimeout(function() {
+      track.style.transform = '';
+      offset = 0;
+      track.style.animationPlayState = '';
+    }, 3000);
+  };
+})();
+</script>
+
+<!-- Flip Cards -->
+<div class="home-flip-section">
+  <div class="home-flip-grid">
+
+    <div class="flip-card" onclick="this.classList.toggle('flipped')" onmouseleave="this.classList.remove('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="/assets/images/how-we-hire.png" alt="How we hire" />
+          <span class="card-label">How we hire</span>
+        </div>
+        <div class="flip-card-back">
+          <p>Discover our Interview process.</p>
+          <a href="https://www.flaconi.de/karriere/en/karriere/" target="_self">More about our Recruiting process ›</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('flipped')" onmouseleave="this.classList.remove('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="/assets/images/career-bg.jpg" alt="Career" />
+          <span class="card-label">Career</span>
+        </div>
+        <div class="flip-card-back">
+          <p><strong>Are you looking for the right next challenge that combines tech and beauty?</strong><br><br>Check out our current open roles below. We look forward to receiving your application!</p>
+          <a href="https://www.flaconi.de/karriere/en/stellenangebote/" target="_blank">Our listings ›</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="flip-card" onclick="this.classList.toggle('flipped')" onmouseleave="this.classList.remove('flipped')">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <img src="/assets/images/life-flaconi.png" alt="Life at flaconi" />
+          <span class="card-label">Life at flaconi</span>
+        </div>
+        <div class="flip-card-back">
+          <p>We're proud of our success, but we're even prouder of how we achieve it. Our corporate culture is built on a blend of ambition, fun, and innovation. We believe in pursuing our vision together.<br><br>Ready to join a culture that invests in you? Explore further insights into our working culture below.</p>
+          <a href="https://www.flaconi.de/karriere/en/culture/" target="_self">Further insights ›</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+<div class="home-flip-hint"><svg style="display:inline-block;vertical-align:middle;margin-right:6px;" width="14" height="18" viewBox="0 0 14 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 0L0 14L3.5 10.5L5.5 15.5L7.5 14.5L5.5 9.5L10 9.5L0 0Z" fill="#444"/></svg>Click on the tiles to find out more about our individual areas</div>
+
+<!-- Stay Tuned -->
+<div class="home-stay-tuned">
+  <img src="/assets/images/stay-tunned.jpg" alt="Stay tuned" />
+  <div>
+    <h2>Stay tuned</h2>
+    <p>At flaconi, we move fast. Guided by our values <strong>#EmbraceChange</strong> and <strong>#BuildFast2Last</strong>, there's always something happening — from international shop launches to unforgettable team events.</p>
+    <p>We want you on this journey with us. Follow us on <a href="#">social media</a> or check our blog for a behind-the-scenes look at life at flaconi. To get the full beauty experience and the latest trends, don't forget to download our <a href="#">app</a> and join our <a href="#">newsletter!</a></p>
+    <div class="home-social-icons">
+      <a href="#" title="Facebook">f</a>
+      <a href="#" title="Instagram">in</a>
+      <a href="#" title="LinkedIn">li</a>
+      <a href="#" title="Kununu">k</a>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  var offsets = {};
+  window.carouselShift = function(id, dir) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var track = el.querySelector('.cert-track');
+    if (!track) return;
+    var items = track.children;
+    if (!items.length) return;
+    var itemWidth = items[0].offsetWidth + parseInt(getComputedStyle(track).gap || 48);
+    offsets[id] = offsets[id] || 0;
+    offsets[id] += dir * itemWidth;
+    var max = (items.length - 1) * itemWidth;
+    offsets[id] = Math.max(0, Math.min(offsets[id], max));
+    track.style.transform = 'translateX(-' + offsets[id] + 'px)';
+  };
+})();
+</script>
