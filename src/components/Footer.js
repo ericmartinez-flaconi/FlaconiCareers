@@ -14,7 +14,7 @@ export default async function Footer({ lang }) {
               <strong style={{ fontSize: 'var(--text-nav)' }}>Über flaconi</strong>
             </div>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <li><a href="#" style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Newsletter</a></li>
+              <li><a href="https://www.flaconi.de/newsletter/anmeldung/" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Newsletter</a></li>
               <li><a href={`/${lang}`} style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Career</a></li>
             </ul>
           </div>
@@ -25,8 +25,8 @@ export default async function Footer({ lang }) {
               <strong style={{ fontSize: 'var(--text-nav)' }}>Kundenservice</strong>
             </div>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <li><a href="#" style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Return shipment</a></li>
-              <li><a href="#" style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Partner program</a></li>
+              <li><a href="https://www.flaconi.de/ruecksendung/" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Return shipment</a></li>
+              <li><a href="https://www.flaconi.de/partnerprogramm/" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Partner program</a></li>
             </ul>
           </div>
 
@@ -36,7 +36,7 @@ export default async function Footer({ lang }) {
               <strong style={{ fontSize: 'var(--text-nav)' }}>Now on trend</strong>
             </div>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <li><a href="#" style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Rizinusöl</a></li>
+              <li><a href="https://www.flaconi.de/discover/magazin/rizinusoel/" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Rizinusöl</a></li>
             </ul>
           </div>
 
@@ -46,7 +46,7 @@ export default async function Footer({ lang }) {
               <strong style={{ fontSize: 'var(--text-nav)' }}>Inspiration</strong>
             </div>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <li><a href="#" style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Unsere Filialen</a></li>
+              <li><a href="https://www.flaconi.de/unsere-filialen/" target="_blank" rel="noopener noreferrer" style={{ fontSize: 'var(--text-nav)', color: '#444', textDecoration: 'none' }}>Unsere Filialen</a></li>
             </ul>
           </div>
         </div>
@@ -61,11 +61,11 @@ export default async function Footer({ lang }) {
             <a href="#"><img src="/assets/images/store_android.webp" alt="Get it on Google Play" style={{ height: 32, display: 'block' }} /></a>
           </div>
           <div style={{ display: 'flex', gap: 8, fontSize: 'var(--text-small)', color: '#aaa' }}>
-            <a href="#" style={{ color: '#aaa', textDecoration: 'underline' }}>AGB</a>
+            <a href="https://www.flaconi.de/agb/" target="_blank" rel="noopener noreferrer" style={{ color: '#aaa', textDecoration: 'underline' }}>AGB</a>
             <span>|</span>
-            <a href="#" style={{ color: '#aaa', textDecoration: 'underline' }}>Impressum</a>
+            <a href="https://www.flaconi.de/impressum/" target="_blank" rel="noopener noreferrer" style={{ color: '#aaa', textDecoration: 'underline' }}>Impressum</a>
             <span>|</span>
-            <a href="#" style={{ color: '#aaa', textDecoration: 'underline' }}>Datenschutz</a>
+            <a href="https://www.flaconi.de/datenschutz/" target="_blank" rel="noopener noreferrer" style={{ color: '#aaa', textDecoration: 'underline' }}>Datenschutz</a>
             <span>|</span>
           </div>
         </div>
