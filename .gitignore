@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Next.js
+.next/
+
+# Environment
+.env.local
+.env*.local
+
+# Video assets (too large for git)
+public/assets/video/
+
+# OS
+.DS_Store
